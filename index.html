@@ -1,0 +1,214 @@
+<!-- KingCode V6.5 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>KingCode v6.5 – Online HTML, CSS & JavaScript Editor</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <meta name="description" content="KingCode by Ebuka Francis is a fast and free online code editor for HTML, CSS and JavaScript. Write, run and test code directly in your browser. Version 6.5">
+  <link rel="manifest" href="manifest.json">
+  <meta name="keywords" content="KingCode, king code, kingcode, king ebuka code editor, ebuka francis code editor, king ebuka online code editor, code editor by king ebuka, ebuka francis online editor, online code editor, best online code editor, free code editor online, html css javascript editor, live code editor, web based code editor, browser code editor, frontend code editor, coding playground online, developer tools, king Ebuka, Ebuka Francis">
+  <meta name="theme-color" content="#2e2e2e" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#2e2e2e" media="(prefers-color-scheme: dark)">
+  <meta name="author" content="King Ebuka (Ebuka Francis)">
+  <meta name="robots" content="index, follow">
+  <meta name="copyright" content="© 2026 King Ebuka">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content=" KingCode v6.5">
+  <meta property="og:description" content="Online HTML, CSS & JavaScript code editor created by King Ebuka (Ebuka Francis).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kingebukajs.github.io/KingCode/">
+  <meta property="og:image" content="https://kingebukajs.github.io/KingCode/assets/images/logo.jpg">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <link rel="stylesheet" href="css/console.css">
+  <link rel="stylesheet" href="css/welcome.css">
+  <link rel="stylesheet" href="css/toggle.css">
+  <link rel="icon" href="assets/icons/icon.png" type="image/png">
+  <link rel="stylesheet" href="css/index.css">
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => document.querySelectorAll(s);
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js");
+}
+  </script>
+  <script src="js/ebukatoast.js"></script>
+  <script src="js/custom-prompt.js"></script>
+  <script src="js/debounce.js"></script>
+  <script src="js/auto-comp-html.js"></script>
+  <script src="js/auto-comp-css.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/is_shown.js"></script>
+</head>
+<body onload="verif(); doBTN(); checkLayout()">
+  <div id="welcome">
+    <div id="welcome-card">
+     <p id="welctime"></p>
+     <img src="assets/images/logo.jpg" height="200" width="200" id="logo"/>
+     <div id="nbstat">
+       <i class="" id="net" style="color: #09D89E;"></i> 
+       <span><meter id="battery-display" min="0" max="100"> </meter></span> 
+       <span style="color: #09D89E; font-family: 'Digital7';" id="percent-dis"></span>
+     </div>
+      <h1 id="app-name">
+      KingCode
+    </h1>
+      <h1 id="welcome-user">
+     Welcome <span id="user-name"></span>
+    </h1>
+    <div id="hcj">
+      <img src="assets/icons/html.svg" height="20" width="20"/>
+      <img src="assets/icons/css.svg" height="20" width="20"/>
+      <img src="assets/icons/javascript.svg" height="20" width="20"/>
+    </div>
+    <div id="fake-logs-container">
+     <p class="fake-log" id="log1">|</p>
+     <p class="fake-log" id="log2">|</p>
+     <p class="fake-log" id="log3">|</p>
+     <p class="fake-log" id="log4">|</p>
+     <p class="fake-log" id="log5">|</p>
+     <p class="fake-log" id="log6">|</p>
+    </div>
+    <button id="open-button" onclick="openEditor()" disabled>
+      Open editor 
+    </button>
+    </div>
+  </div>
+  <div id="main">
+   <div id="projects-Container" class="smenu" style="display:none;">
+     <h2 style="font-family: 'Orbitron'; font-size: 20px; text-decoration: underline; color:white;">My projects</h2>
+     <button id="add-btn" onclick="create()">Add new project +</button>
+     <p>Create a new project to start coding..</p>
+      
+     <!-- <div class="proj" onclick="load(this.innerText)"><i class="fa fa-folder"></i>John</div>-->
+   </div>
+    <div id="header">
+  <div id="first-line">
+   <a href="index.html" title="KingCode"><img src='assets/images/logo.png' alt='KingCode logo' height="49.5">
+   <h2>KingCode</h2></a>
+     <button id="menu-btn" popovertarget="menu-bar" title="Menu"><b>&#8942;</b></button>
+   </div>
+  <div id="menu-bar" class="smenu" popover>
+    <button popovertarget="menu-bar" title="Close Menu" id="menu-close-btn"><b>𓏴</b></button>
+    
+  <div class="men-cont" id="first" style="width: auto;">
+    <p style="font-family: 'Orbitron'; color: white;">
+      Fullscreen Preview
+      <span>
+        <toggle class="toggle" style="float: right;">
+          <input type="checkbox" id="toggle1" class="check" onchange="enableFsp(this)">
+          <label id="label1" for="toggle1" style="cursor: pointer"></label>
+        </toggle>
+      </span>
+    </p>
+  </div>
+
+  <div class="men-cont">
+    <p style="font-family: 'Orbitron'; color: white;">
+      Fullscreen Editing
+      <span>
+        <toggle class="toggle" style="float: right;">
+          <input type="checkbox" id="toggle2" class="check" onchange="enableFse(this)">
+          <label for="toggle2" style="cursor: pointer"></label>
+        </toggle>
+      </span>
+    </p>
+  </div>
+  <div class="men-cont" onclick="swapLayout()" id="slb"    style="cursor: pointer">
+    <p style="color: white; font-family: 'Orbitron';" style="cursor: pointer">Swap layout<i class="fa-solid fa-arrows-rotate" style="float: right;"></i> </p>
+  </div>
+  
+  <div class="men-cont" style="cursor: pointer">
+    <p style="color: white; font-family: 'Orbitron';">Settings <i class="fa-solid fa-gear" style="float: right;"></i> </p>
+  </div>
+  
+  <div class="men-cont" style="cursor: pointer">
+    <p style="color: white; font-family: 'Orbitron';">About <img style="float: right;" height="20" width="20" src="assets/icons/icon.png"/> </p>
+  </div>
+  
+  <div class="men-cont" style="cursor: pointer">
+    <p style="color: white; font-family: 'Orbitron';">How to use <i style="float: right;" class="fa-solid fa-circle-question"></i></p>
+  </div>
+</div>
+   <div id="second-line">
+     
+    <ul id="tabs">
+      
+     <li>
+  <button id="shb" onclick="showProjects(event)">
+    <i style="font-size: 20px;" class="fa fa-bars"></i>
+  </button>
+</li> 
+      
+      <li><button title="Edit html" class="buttons" id="hbtn" onclick="show('htmlinp');"><i class="fab fa-html5" style="color: #E34C26;"></i>
+HTML</button></li>
+     
+     <li><button title="Edit css" class="buttons" id="cbtn" onclick="show('cssinp')"><i class="fab fa-css3" style="color: #4D7CF3;"></i>
+CSS</button></li>
+     
+     <li><button title="Edit js" class="buttons" id="jbtn" onclick="show('jsinp')"><i class="fab fa-js" style="color: #F7DF1E;"></i>
+JS</button></li>
+     
+    </ul>
+   </div>
+ </div>
+ 
+  <iframe id="output" name="KingCode" title="KingCode Preview" src="" sandbox="allow-downloads allow-forms allow-modals allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-same-origin allow-scripts allow-top-navigation-by-user-activation" allow="accelerometer *; bluetooth *; camera *; clipboard-read *; clipboard-write *; display-capture *; encrypted-media *; geolocation *; gyroscope *; language-detector *; language-model *; local-network-access *; microphone *; midi *; rewriter *; serial *; summarizer *; translator *; web-share *; writer *; xr-spatial-tracking *" scrolling="auto" allowTransparency="true" allowpaymentrequest="true" allowfullscreen="true" loading="lazy" referrerpolicy="no-referrer"></iframe>
+  <div id="inputarea">
+    
+  <textarea id="html" class="inputsection" autocorrect="off" autocapitalize="off" spellcheck="false" onfocus="window.currentInput = this;" style="display:block" rows="8" cols="40"></textarea>
+  
+  <textarea id="css" class="inputsection" autocorrect="off" autocapitalize="off" spellcheck="false" onfocus="window.currentInput = this;" rows="8" cols="40"></textarea>
+  
+  <textarea id="js" class="inputsection" autocorrect="off" autocapitalize="off" spellcheck="false" onfocus="window.currentInput = this;" rows="8" cols="40"></textarea>  
+  </div>
+
+    
+  <div id="king-ebuka-console">
+  <div id="log-container">
+ </div>
+ <div id="console-input-container">
+ <span style="display: inline-block; color: white; padding-top: -30px; width: 15px;"> >> </span>
+  <textarea type="text" id="console-input"></textarea>
+</div>
+    
+
+</div>
+ 
+ </div>
+  
+  <script src="js/console.js"></script>
+  <script src="js/console-fn.js"></script>
+  <script defer src="js/fflate.js"></script>
+  
+  <div id="co-menu" class="smenu" style="display:none;">
+   
+    <div onclick="
+menu.style.display = 'none'; console.log(_ctarg); console.log(_ctarg.innerText);
+confirm(`Load Project ${_ctarg.innerText}??`)
+    ? load(_ctarg.innerText)
+    : null;
+">
+    <i class="fa fa-rotate"></i> Load
+</div> 
+    <div onclick="menu.style.display = 'none'"><i class="fa fa-pencil"> </i>Rename 
+    </div>
+    
+    <div onclick="menu.style.display = 'none'; doExp(_ctarg.innerText)"><i class="fa-solid fa-arrow-up-right-from-square"></i>Export 
+    </div>
+    
+    <div onclick="rm(_ctarg.innerText); menu.style.display ='none';"><i class="fa fa-trash"> </i>Delete 
+    </div>
+    
+  </div>
+  <script src="js/index.js"></script>
+</body>
+</html>

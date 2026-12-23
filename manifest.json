@@ -1,0 +1,57 @@
+{
+  "id": "/KingCode/",
+  "name": "KingCode",
+  "short_name": "KingCode",
+  "description": "KingCode is a fast offline-capable browser IDE for HTML, CSS and JavaScript created by King Ebuka.",
+
+  "lang": "en",
+  "dir": "ltr",
+
+  "start_url": "./index.html",
+  "scope": "./",
+
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
+
+  "orientation": "portrait",
+
+  "background_color": "#000000",
+  "theme_color": "#2e2e2e",
+
+  "categories": [
+    "developer",
+    "productivity",
+    "education"
+  ],
+
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+
+  "icons": [
+    {
+      "src": "./assets/icons/icon64.png",
+      "sizes": "64x64",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+
+  "prefer_related_applications": false
+}

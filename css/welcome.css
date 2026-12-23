@@ -1,0 +1,146 @@
+#welcome{
+  background: #000;
+  overflow-x: hidden;
+  overflow-y: auto;
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#welcome-card{
+  background: #2e2e2e;
+  height: 80vh;
+  width: 90vw;
+  max-width: 500px;
+  max-height: 900px;
+  position: relative;
+  box-shadow: 5px 5px 8px 5px #09D89E,
+              -5px -5px 8px 5px #09D89E;
+  border-radius: 12px;
+  min-height: 600px;
+}
+
+#welctime{
+  position: absolute;
+  top: 8%;
+  left: 2%;
+  font-size: 18px;
+  font-family: 'Digital7';
+  color: #09D89E;
+}
+
+#nbstat{
+  position: absolute;
+  top: 12.5%;
+  right: 2%;
+  display: flex;
+  align-items: center; /* align well */
+  gap: 4px;
+  height: 14px;
+  padding: 5px;
+  width: auto; /* better than 20% */
+  transform: translateY(-50%);
+}
+
+#nbstat meter{
+  height: 30px;
+  width: 27px;
+}
+
+#percent-dis{
+  margin: 0;
+}
+
+#logo{
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#hcj{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+ #app-name{
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #09D89E;
+  font-family: 'Orbitron';
+  font-size: 30px;
+}
+
+ #welcome-user{
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  color: #09D89E;
+  text-align: center;
+  font-weight: bold;
+  font-family: 'OrbitronS';
+  font-size: 28px;
+}
+
+#fake-logs-container{
+  background: #2e2e2e;
+  width: 70%;
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding-left: 24px;
+  color: #09D89E;
+}
+
+.fake-log{
+  font-family: monospace;
+  font-size: 14px;
+}
+
+#open-button {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 25px;
+  font-size: 18px;
+  border-radius: 50px;
+  border: none;
+  background: #666666;
+  font-family: courier;
+  color: #09D89E;
+  box-shadow:
+    0 0 5px #09D89E,
+    0 0 10px #09D89E,
+    0 0 15px #09D89E;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+#open-button:hover {
+  box-shadow:
+    0 0 10px #09D89E,
+    0 0 20px #09D89E,
+    0 0 30px #09D89E,
+    0 0 40px #09D89E;
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+#open-button:disabled {
+  background: #444;
+  color: #000;
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.6;
+  cursor: progress;
+}

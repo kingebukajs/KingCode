@@ -1,0 +1,20 @@
+KingCode v6.5
+
+Author: King Ebuka 👑
+
+KingCode is a powerful mobile-friendly code editor designed for speed, flexibility, and creativity. Built to give developers a smooth coding experience right from their device.
+
+🚀 Features
+
+- Supports external CSS
+- Supports external JavaScript
+- Supports JavaScript
+- Stores code using localStorage
+- Includes ready-to-use CSS snippets
+- Built-in console available
+- HTML tag auto-completion
+- CSS auto-completion
+- Fullscreen editing and live preview
+- Swap layout between editor and preview
+
+KingCode continues to evolve, bringing more powerful features to enhance your coding experience.

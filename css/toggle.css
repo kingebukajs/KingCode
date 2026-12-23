@@ -1,0 +1,34 @@
+.toggle{
+  background-color: #999999;
+  height: 20px;
+  width: 20%;
+  max-width: 40px;
+  border-radius: 40px;
+  display: inline;
+  position: relative;
+}
+
+.toggle .check{
+  display: none;
+}
+
+.toggle label{
+  margin-top: -2px;
+  height: 15px;
+  width: 15px;
+  border-radius: 50px;
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  background-color: white;
+  transition: left 0.3s ease;
+  cursor: pointer;
+}
+
+.toggle .check:checked + label{
+  left: 20px;
+}
+
+.toggle:has(.check:checked){
+  background-color: #09D89E;
+}
